@@ -3,12 +3,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ma Tontine</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%AA%99%3C/text%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&amp;family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
 <style>
-:root{--bg:#F2F5F1;--surf:#fff;--ink:#14231D;--mute:#60716A;--line:#DCE4DD;--green:#0F5A43;--deep:#0A3A2C;--gold:#E8B04A;--red:#B84A33;--okbg:#DDF0E5;--nobg:#F8E3DD;--bar:#fff;
+:root{--bg:#F2F5F1;--surf:#fff;--ink:#14231D;--mute:#60716A;--line:#DCE4DD;--green:#0F5A43;--deep:#0A3A2C;--gold:#E8B04A;--red:#B84A33;--okbg:#DDF0E5;--nobg:#F8E3DD;--bar:#fff;--acc:#0F5A43;--cream:#DDF0E5;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C1511;--surf:#15231D;--ink:#E8F0EA;--mute:#93A89D;--line:#27382F;--green:#4FB58C;--okbg:#163629;--nobg:#3A211B;--red:#E8917A;--bar:#15231D}}
-:root[data-theme="dark"]{--bg:#0C1511;--surf:#15231D;--ink:#E8F0EA;--mute:#93A89D;--line:#27382F;--green:#4FB58C;--okbg:#163629;--nobg:#3A211B;--red:#E8917A;--bar:#15231D}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C1511;--surf:#15231D;--ink:#E8F0EA;--mute:#93A89D;--line:#27382F;--green:#4FB58C;--okbg:#163629;--nobg:#3A211B;--red:#E8917A;--bar:#15231D;--acc:#4FB58C;--cream:#163629}}
+:root[data-theme="dark"]{--bg:#0C1511;--surf:#15231D;--ink:#E8F0EA;--mute:#93A89D;--line:#27382F;--green:#4FB58C;--okbg:#163629;--nobg:#3A211B;--red:#E8917A;--bar:#15231D;--acc:#4FB58C;--cream:#163629}
 *{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Instrument Sans",system-ui,sans-serif}
 h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;margin:0;line-height:1.15}
@@ -51,7 +52,7 @@ input[type=checkbox]{width:24px;height:24px;accent-color:var(--green)}
 select,input[type=text],input[type=email],input[type=password],input[type=number],input[type=date],input[type=month]{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;max-width:60%}
 .amt{font:700 18px "Bricolage Grotesque",sans-serif;white-space:nowrap}
 .info{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
-.info div{background:var(--okbg);border-radius:16px;padding:14px}.info b{display:block;font:700 24px "Bricolage Grotesque",sans-serif}
+.info div{background:var(--cream);border-radius:16px;padding:14px}.info b{display:block;font:700 24px "Bricolage Grotesque",sans-serif}
 .note{border-left:4px solid var(--gold);padding:2px 0 2px 12px;margin:0}
 .hero{background:linear-gradient(160deg,#0A3A2C,#136450)}.pot{font:700 42px "Bricolage Grotesque",sans-serif;text-align:center;color:var(--gold);margin-top:4px}.who{text-align:center;margin:0 0 6px;font-size:14px;opacity:.9}
 .tour{display:flex;gap:8px;overflow-x:auto;padding:6px 2px}.tc{flex:none;width:80px;border:1px solid var(--line);background:var(--surf);color:var(--ink);border-radius:16px;padding:8px 4px;font:inherit;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer}
@@ -59,6 +60,59 @@ select,input[type=text],input[type=email],input[type=password],input[type=number
 .tc.ok .av{background:#3FBF8F;color:#06241B}.tc.now .av{background:linear-gradient(135deg,#F4D28A,#E8B04A)}.tc.sel{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}.modal .box{width:100%;max-width:360px;margin:0}
 #toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:20px;font-size:14px;display:none;z-index:9}
+.cd{display:flex;align-items:center;gap:14px}.cd>b{font:700 40px "Bricolage Grotesque",sans-serif;color:var(--green);min-width:96px}.cd p{margin:0}
+.cd.hot>b{color:var(--red)}.cdbar{height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin:12px 0 6px}.cdbar i{display:block;height:100%;background:var(--gold)}
+.lnk{border:0;background:none;color:var(--green);font:inherit;font-size:14px;padding:4px 0 10px;cursor:pointer;text-decoration:underline;display:block}
+.chip.wip{background:var(--line)}.pf{display:inline-flex;align-items:center;gap:6px}.pf a{color:inherit;text-decoration:none}
+.hero2{background:linear-gradient(155deg,#0F5A43,#1B7A5E 58%,#2B8F70);color:#fff;border-radius:28px;padding:16px;margin-bottom:14px;box-shadow:0 20px 44px -18px rgba(10,58,44,.6)}
+.h2top{display:flex;justify-content:space-between;align-items:center;gap:8px;font:700 17px "Bricolage Grotesque",sans-serif;text-transform:capitalize}
+.h2top .chip{background:rgba(255,255,255,.92)!important;color:#14231D;font:600 12px "Instrument Sans",sans-serif;text-transform:none}
+.hero2 .benef{justify-content:flex-start;margin:10px 0 8px;padding:8px 12px}
+.got{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.got b{font:700 34px "Bricolage Grotesque",sans-serif;color:var(--gold)}.got span{font-size:13px;opacity:.85}
+.duo{display:flex;gap:10px;margin:2px 0 10px}.duo div{flex:1;background:rgba(255,255,255,.12);border-radius:14px;padding:6px 10px;font-size:13px;text-align:center}.duo b{font:700 20px "Bricolage Grotesque",sans-serif;margin-right:4px}
+.dl{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.14);border-radius:16px;padding:8px 12px;font-size:13px;line-height:1.35}.dl b{font:700 20px "Bricolage Grotesque",sans-serif;color:var(--gold);min-width:56px}.dl.hot b{color:#FFB4A0}
+.per{margin:0 0 10px}.per .bar{height:6px;margin:6px 0 5px}.per .bar i{background:#fff}.per span{font-size:13px}.per small{display:block;opacity:.8;font-size:12px;text-transform:capitalize}
+.benef{display:flex;align-items:center;justify-content:center;gap:12px;background:rgba(255,255,255,.12);border-radius:20px;padding:10px 16px;margin:10px 0 4px}
+.benef .av{width:50px;height:50px;font-size:17px}.benef small{display:block;opacity:.78;font-size:12px;text-transform:capitalize}.benef b{font:700 21px "Bricolage Grotesque",sans-serif}
+.wheel{display:block;width:100%;max-width:300px;margin:6px auto}#wh{transform-box:view-box;transform-origin:120px 130px}
+body{background:radial-gradient(1100px 480px at 50% -8%,rgba(232,176,74,.18),transparent 62%),var(--bg)}
+.box,.st{box-shadow:0 10px 30px -14px rgba(15,90,67,.28);border:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+.box{border-radius:24px}.st{border-radius:20px}
+.hero{border-radius:30px;box-shadow:0 20px 44px -18px rgba(10,58,44,.6);background:linear-gradient(155deg,#0F5A43,#1B7A5E 58%,#2B8F70)}
+.pot{text-shadow:0 2px 16px rgba(232,176,74,.4)}
+#tabs{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bar) 86%,transparent);border-radius:22px 22px 0 0;box-shadow:0 -10px 30px -16px rgba(0,0,0,.3)}
+.sw,.months button,.tc{transition:transform .15s,box-shadow .2s}.sw:active,.tc:active,.months button:active{transform:scale(.96)}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+main.fx>*{animation:up .45s ease both}main.fx>*:nth-child(2){animation-delay:.05s}main.fx>*:nth-child(3){animation-delay:.1s}main.fx>*:nth-child(4){animation-delay:.15s}
+@keyframes grow{from{width:0}}
+@keyframes pop{0%{transform:scale(.5);opacity:0}70%{transform:scale(1.1)}100%{transform:scale(1);opacity:1}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,180,160,.55)}50%{box-shadow:0 0 0 9px rgba(255,180,160,0)}}
+@keyframes float{50%{transform:translateY(-3px)}}
+@keyframes shine{to{background-position:-200% 0}}
+@keyframes bump{50%{transform:scale(1.3)}}
+@keyframes tin{from{opacity:0;transform:translate(-50%,12px)}}
+@keyframes fall{to{transform:translateY(108vh) rotate(720deg)}}
+main.fx .bar i,main.fx .cdbar i{animation:grow 1.1s cubic-bezier(.2,.8,.2,1) both}
+main.fx .tc{animation:pop .5s cubic-bezier(.2,.9,.3,1.3) both}
+.dl.hot{animation:pulse 2s ease-in-out infinite}
+.benef .av{animation:float 3.2s ease-in-out infinite}
+.got+.bar i{background:linear-gradient(90deg,#E8B04A,#F7DC9C,#E8B04A);background-size:200% 100%}
+main:not(.fx) .got+.bar i{animation:shine 3s linear infinite}
+main.fx .got+.bar i{animation:grow 1.1s cubic-bezier(.2,.8,.2,1) both,shine 3s linear infinite}
+#tabs button.on span{animation:bump .4s ease}
+#toast{animation:tin .3s ease}
+.cf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:30}.cf i{position:absolute;top:-16px;width:8px;height:14px;border-radius:2px;animation:fall linear both}
+#tabs button.on{color:var(--acc)}.lnk{color:var(--acc)}
+@keyframes coin{to{transform:rotateY(360deg)}}
+.stk{width:24px;height:24px;vertical-align:-7px;margin-right:5px;animation:float 3.2s ease-in-out infinite}
+body.adm header{background:linear-gradient(135deg,#F7DC9C,#E8B04A 60%,#C98F27);border-radius:0 0 26px 26px;padding:14px 20px;box-shadow:0 12px 28px -12px rgba(150,100,10,.65)}
+body.adm header h1,body.adm header small{color:#2A2216}body.adm #sub{font-weight:600}
+body.adm #sub::before{content:'🪙 ';display:inline-block;animation:coin 3.5s linear infinite}
+body.adm #sw{background:#2A2216;color:#F7DC9C;border-color:#2A2216}
+body.adm .box{border-top:3px solid var(--gold)}
+body.adm #tabs button.on{color:#B07A12}
+body.adm .months button.on{background:linear-gradient(135deg,#E8B04A,#C98F27);border-color:#C98F27;color:#2A2216}body.adm .months button.on small{color:#4A3A18}
+@media (prefers-reduced-motion:reduce){main.fx>*,*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -75,58 +129,120 @@ const D={"names":["Ousmane Dabo","Participant 2","Participant 3","Participant 4"
 let AMT=D.amt,M=D.months,N=D.names.length,TOT=AMT*N,START={y:D.sy,m:D.sm};
 const S={vers:D.vers||{},log:D.log||[],names:D.names,paid:D.paid,ben:D.ben};
 const now=new Date();
-let cur=0,tab='dash',unlocked=false,canAdmin=true,dirty=false,saving=false,delAsk=null,tm=null,db=null,lock=null;
-function fit(){N=S.names.length;TOT=AMT*N;for(let m=0;m<M;m++){const r=S.paid[m]||[];S.paid[m]=Array.from({length:N},(_,i)=>!!r[i])}S.paid.length=M;while(S.ben.length<M)S.ben.push(null);S.ben.length=M;cur=Math.max(0,Math.min(cur,M-1))}
+let cur=0,tab='dash',unlocked=false,canAdmin=true,dirty=false,saving=false,delAsk=null,tm=null,db=null,lock=null,P=[],unsubP=null,spinning=false,fx=true,cel={},CHT={},CH={},pk={p:'',m:''},ver=0;
+function fit(){N=S.names.length;TOT=AMT*N;for(let m=0;m<M;m++){const r=S.paid[m]||[];S.paid[m]=Array.from({length:N},(_,i)=>!!r[i])}S.paid.length=M;while(S.ben.length<M)S.ben.push(null);S.ben.length=M;for(let m=0;m<M;m++)if(S.ben[m]==null&&CH[m]!=null){const i=S.names.indexOf(CH[m]);if(i>=0&&!S.ben.includes(i))S.ben[m]=i}cur=Math.max(0,Math.min(cur,M-1))}
 fit();cur=Math.max(0,Math.min(M-1,(now.getFullYear()-START.y)*12+now.getMonth()-START.m));
 const vs=m=>S.vers[m]||{};
 const bar=()=>{document.getElementById('bar').hidden=!(dirty&&unlocked)};
-const logA=t=>{if(!unlocked)return;S.log.unshift({t:Date.now(),txt:t});S.log.length=Math.min(S.log.length,40);dirty=true;bar();clearTimeout(tm);tm=setTimeout(save,700)};
-const touch=()=>{dirty=true;bar();clearTimeout(tm);tm=setTimeout(save,700)};
+const logA=t=>{if(!unlocked)return;ver++;S.log.unshift({t:Date.now(),txt:t});S.log.length=Math.min(S.log.length,40);dirty=true;bar();clearTimeout(tm);tm=setTimeout(save,700)};
+const touch=()=>{ver++;dirty=true;bar();clearTimeout(tm);tm=setTimeout(save,700)};
 const fmtD=d=>d?new Date(d+'T12:00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}):'—';
 const eur=n=>n.toLocaleString('fr-FR')+' €';
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const mName=i=>new Date(START.y,START.m+i,1).toLocaleDateString('fr-FR',{month:'long',year:'numeric'});
 const mShort=i=>new Date(START.y,START.m+i,1).toLocaleDateString('fr-FR',{month:'short'});
 const dead=i=>new Date(START.y,START.m+i,15).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
-const ini=s=>{const w=s.trim().split(/\s+/);return esc((w[0][0]+(w.length>1?w[w.length-1][0]:'')).toUpperCase())};
+const ini=s=>{const w=s.trim().split(/\s+/);return esc(((w[0]||'?')[0]+(w.length>1?w[w.length-1][0]:'')).toUpperCase())};
 const who=i=>S.ben[i]==null?'À définir':esc(S.names[S.ben[i]]);
 const cnt=m=>S.paid[m].filter(Boolean).length;
+const stt=i=>{const v=vs(i),c=cnt(i);return v.paid?['Terminé','ok','Versé']:c===N?['Complet · à verser','g','Complet']:(c>0||i===cur)?['En cours · '+c+'/'+N,'wip','En cours']:['En attente','wip','À venir']};
 const canTick=()=>unlocked;
 const toast=t=>{const e=document.getElementById('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2800)};
 const strip=()=>`<div class="months">${Array.from({length:M},(_,i)=>`<button data-m="${i}" class="${i==cur?'on':''}">${mShort(i)}<small>${cnt(i)}/${N}</small></button>`).join('')}</div>`;
 const head=(t,p,m)=>`<h2 style="font-size:26px;margin-top:10px">${t}</h2><p class="sub" style="margin-top:4px">${p}</p>${m?strip():''}`;
 function ring(m){const c=130,R=98,b=S.ben[m];let g='';
 for(let i=0;i<N;i++){const a=-Math.PI/2+i*2*Math.PI/N,x=c+R*Math.cos(a),y=c+R*Math.sin(a);
-g+=(b===i?`<circle cx="${x}" cy="${y}" r="29" class="bn"/>`:'')+`<circle cx="${x}" cy="${y}" r="22" class="n${S.paid[m][i]?' ok':''}"/><text x="${x}" y="${y}" dy=".35em">${ini(S.names[i])}</text>`}
+g+=(b===i?`<circle cx="${x}" cy="${y}" r="29" class="bn"/>`:'')+`<circle cx="${x}" cy="${y}" r="22" class="n${unlocked&&S.paid[m][i]?' ok':''}"/><text x="${x}" y="${y}" dy=".35em">${ini(S.names[i])}</text>`}
 return `<svg class="ring" viewBox="0 0 260 260" role="img" aria-label="Cercle des participants">${g}<text x="130" y="128" class="big">${eur(cnt(m)*AMT)}</text><text x="130" y="150" class="sm">${cnt(m)} sur ${N} ont payé</text></svg>`}
 const chips=(m,v)=>S.names.map((n,i)=>S.paid[m][i]==v?`<span class="chip ${v?'ok':'no'}">${esc(n)}</span>`:'').join('')||'<span class="sub">Personne</span>';
-const tour=()=>`<div class="box"><h3>🔄 Tour de rôle</h3><div class="tour">${Array.from({length:M},(_,m)=>{const v=vs(m),b=S.ben[m],st=v.paid?'ok':m===cur?'now':'';return `<button data-m="${m}" class="tc ${st}${m===cur?' sel':''}"><small>${mShort(m)}</small><span class="av">${b==null?'?':ini(S.names[b])}</span><em>${v.paid?'Versé':m===cur?'En cours':'À venir'}</em></button>`}).join('')}</div></div>`;
+const tour=()=>`<div class="box"><h3>🔄 Tour de rôle</h3><div class="tour">${Array.from({length:M},(_,m)=>{const v=vs(m),b=S.ben[m],st=v.paid?'ok':m===cur?'now':'';return `<button data-m="${m}" class="tc ${st}${m===cur?' sel':''}" style="animation-delay:${m*60}ms"><small>${mShort(m)}</small><span class="av">${b==null?'?':ini(S.names[b])}</span><em>${stt(m)[2]}</em></button>`}).join('')}</div></div>`;
 const V={
-dash(){const m=cur,p=cnt(m),pct=Math.round(p/N*100),ms=Array.from({length:M},(_,i)=>i),dm=ms.filter(i=>cnt(i)===N).length,col=ms.reduce((a,i)=>a+cnt(i)*AMT,0),td=new Date(),tg=new Date(td.getFullYear(),td.getMonth()+(td.getDate()>15?1:0),15),dl=Math.ceil((tg-new Date(td.getFullYear(),td.getMonth(),td.getDate()))/864e5),dist=vs(m).paid?TOT:0;
-return head('Tableau de bord','Suivi de '+mName(m)+'.',1)+
-`<div class="hero"><h2>🪙 Cagnotte de ${mName(m)}</h2><div class="pot">${eur(TOT)}</div><p class="who">à recevoir par <b>${who(m)}</b></p>${ring(m)}<div class="bar"><i style="width:${pct}%"></i></div><p>${pct} % collecté ce mois · objectif ${eur(TOT)}</p></div>
-${tour()}<div class="box" style="border-left:4px solid var(--gold)"><h3>⏰ Rappel du 15</h3><p style="margin:0">Prochaine date limite : <b>${tg.toLocaleDateString('fr-FR',{day:'numeric',month:'long'})}</b> (${dl===0?'aujourd’hui':dl===1?'demain':'dans '+dl+' jours'}). ${N-p} cotisation${N-p>1?'s':''} en attente pour ${mName(m)}.</p></div>
-<div class="stats"><div class="st"><span>Participants</span><b>${N}</b><em>au total</em></div><div class="st"><span>Ont cotisé</span><b>${p}</b><em>${mName(m)}</em></div><div class="st"><span>En attente</span><b>${N-p}</b><em>${mName(m)}</em></div><div class="st"><span>Mois cotisés</span><b>${dm}</b><em>tout le monde a payé</em></div><div class="st"><span>Mois restants</span><b>${M-dm}</b><em>sur ${M} mois</em></div><div class="st"><span>Distribué ce mois</span><b>${eur(dist)}</b><em>${vs(m).paid?'versement payé':'prévu : '+eur(TOT)}</em></div></div>
-<div class="box"><h3>Ont payé</h3><div class="chips">${chips(m,true)}</div></div><div class="box"><h3>N’ont pas encore payé</h3><div class="chips">${chips(m,false)}</div></div>`},
-coti(){const t=canTick();return head('Cotisations',t?'Cochez ceux qui ont réglé leurs '+AMT+' €.':'Consultation seule : seul l’administrateur coche les cotisations.',1)+`<div class="box">${S.names.map((n,i)=>t?`<label class="row"><span>${esc(n)}<small>${S.paid[cur][i]?'Payé':'Non payé'}</small></span><input type="checkbox" data-pay="${i}"${S.paid[cur][i]?' checked':''}></label>`:`<div class="row ro"><span>${esc(n)}</span><span class="chip ${S.paid[cur][i]?'ok':'no'}">${S.paid[cur][i]?'Payé':'Non payé'}</span></div>`).join('')}</div><p class="sub">${cnt(cur)} payé${cnt(cur)>1?'s':''} · ${N-cnt(cur)} non payé${N-cnt(cur)>1?'s':''}</p>`},
+dash(){const m=cur,p=cnt(m),ms=Array.from({length:M},(_,i)=>i),v=vs(m),st=stt(m),rc=[...new Set(ms.filter(i=>vs(i).paid&&S.ben[i]!=null).map(i=>S.ben[i]))],vd=ms.filter(i=>vs(i).paid).length,dm=ms.filter(i=>cnt(i)===N).length,done=p===N,td=new Date(),d15=new Date(START.y,START.m+m,15),dl=Math.ceil((d15-new Date(td.getFullYear(),td.getMonth(),td.getDate()))/864e5),pct=Math.round(p/N*100),
+lab=v.paid?'✅':done?'🎉':dl<0?'⚠️':dl===0?'Jour J':'J-'+dl,
+msg=v.paid?'Terminé : '+eur(TOT)+' virés à '+who(m)+'.':done?'Cotisation terminée : tout le monde a payé. Merci !':dl<0?'La date limite est dépassée, il reste '+(N-p)+' cotisation'+(N-p>1?'s':'')+'.':dl===0?'C’est aujourd’hui la date limite !':dl===1?'C’est demain la date limite.':dl<=3?'Plus que '+dl+' jours : on y est presque.':dl<=7?'On se rapproche de la date limite.':'Il reste du temps, pas de stress.',
+hot=!done&&!v.paid&&dl<=3;
+return strip()+`<div class="hero2"><div class="h2top"><span>${mName(m)}</span><span class="chip">${st[0]}</span></div>
+<div class="benef"><span class="av">${S.ben[m]==null?'?':ini(S.names[S.ben[m]])}</span><div><small>Bénéficiaire</small><b>${who(m)}</b></div></div>
+<div class="got"><b data-cu="${v.paid?TOT:p*AMT}" data-eur="1">${eur(v.paid?TOT:p*AMT)}</b><span>${v.paid?'somme virée':'reçus pour le moment sur '+eur(TOT)}</span></div>
+<div class="bar"><i style="width:${v.paid?100:pct}%"></i></div>
+<div class="duo"><div><b data-cu="${p}">${p}</b> ont cotisé</div><div><b data-cu="${N-p}">${N-p}</b> restent</div></div>
+<div class="per"><div class="bar"><i style="width:${Math.round(dm/M*100)}%"></i></div><span><b>${dm} mois sur ${M}</b> cotisés · il en reste ${M-dm}</span><small>Début : ${mName(0)} · Fin : ${dead(M-1)}</small></div>
+<div class="dl${hot?' hot':''}"><b>${lab}</b><span>${v.paid?'':'⏰ Date limite : '+d15.toLocaleDateString('fr-FR',{day:'numeric',month:'long'})+'. '}${msg}</span></div></div>
+${pickBox()}<div class="box"><h3>📰 Derniers événements</h3>${events()}</div>
+${tour()}${wheelBox()}
+<div class="stats" style="grid-template-columns:repeat(3,1fr)"><div class="st"><span>Ont déjà reçu</span><b>${rc.length}</b><em>sur ${N}</em></div><div class="st"><span>Restent à recevoir</span><b>${N-rc.length}</b><em>personnes</em></div><div class="st"><span>Mois restants</span><b>${M-dm}</b><em>sur ${M}</em></div></div>
+<div class="box"><h3>🎁 Ont déjà reçu</h3><div class="chips">${rc.length?rc.map(i=>`<span class="chip ok">${esc(S.names[i])}</span>`).join(''):'<span class="sub">Personne pour le moment</span>'}</div></div>
+<div class="box"><h3>⏳ Pas encore reçu</h3><div class="chips">${S.names.map((n,i)=>rc.includes(i)?'':`<span class="chip wip">${esc(n)}${S.ben.includes(i)?' · '+mShort(S.ben.indexOf(i)):''}</span>`).join('')||'<span class="sub">Tout le monde a reçu 🎉</span>'}</div></div>
+${unlocked?`<div class="box"><h3>Ont payé</h3><div class="chips">${chips(m,true)}</div></div><div class="box"><h3>N’ont pas encore payé</h3><div class="chips">${chips(m,false)}</div></div>`:''}`},
+coti(){const t=canTick();return head('Cotisations',t?'Cochez ceux qui ont réglé leurs '+AMT+' €.':'Le détail par personne est visible uniquement par l’administrateur.',1)+(t?`<div class="box">${S.names.map((n,i)=>`<label class="row"><span>${esc(n)}<small>${S.paid[cur][i]?'Payé':'Non payé'}</small></span><input type="checkbox" data-pay="${i}"${S.paid[cur][i]?' checked':''}></label>`).join('')}</div>`:`<div class="box"><div class="amt" style="font-size:30px">${eur(cnt(cur)*AMT)}</div><p class="sub" style="margin:4px 0 0">collectés sur ${eur(TOT)} pour ${mName(cur)}</p></div>`)+`<p class="sub">${cnt(cur)} payé${cnt(cur)>1?'s':''} · ${N-cnt(cur)} non payé${N-cnt(cur)>1?'s':''}</p>`},
 vers(){const t=unlocked;return head('Bénéficiaires','Un bénéficiaire par mois. Un participant peut recevoir plusieurs fois si vous ajoutez des mois.')+`<div class="box">${Array.from({length:M},(_,m)=>`<div class="row"><span>${mName(m)}</span><select data-ben="${m}"${t?'':' disabled'}><option value="">${t?'Aucun (retirer)':'À définir'}</option>${S.names.map((n,i)=>`<option value="${i}"${S.ben[m]===i?' selected':''}>${esc(n)}</option>`).join('')}</select></div>`).join('')}</div>`+(t?`<div class="box"><h3>Durée de la tontine</h3><p class="sub">${M} mois actuellement. Ajoutez autant de mois que nécessaire.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="sw" data-addm style="background:var(--green);color:#fff;border-color:var(--green)">Ajouter un mois</button><button class="sw" data-delm>${delAsk==='m'?'Confirmer ?':'Retirer le dernier mois'}</button></div></div>`:'')},
-part(){const t=unlocked;return head('Les participants',t?'Modifiez un nom pour remplacer ou renommer. Ajoutez ou retirez un participant.':'Seul l’administrateur peut modifier les participants.',1)+`<div class="box">${S.names.map((n,i)=>`<div class="row"><input type="text" data-name="${i}" value="${esc(n)}"${t?'':' readonly'} style="flex:1;min-width:0;max-width:none" aria-label="Nom du participant ${i+1}"><span class="chip ${S.paid[cur][i]?'ok':'no'}">${S.paid[cur][i]?'Payé':'Non payé'}</span>${t?`<button class="sw" data-del="${i}">${delAsk===i?'Confirmer ?':'Retirer'}</button>`:''}</div>`).join('')}</div>${t?`<div class="box"><h3>Ajouter un participant (prénom et nom)</h3><p class="sub">La tontine passerait à ${N+1} participants : ${eur(AMT*(N+1))} par mois.</p><div style="display:flex;gap:8px"><input type="text" id="newname" placeholder="Prénom et nom" style="flex:1;min-width:0;max-width:none"><button class="sw" data-add style="background:var(--green);color:#fff;border-color:var(--green)">Ajouter</button></div></div>`:''}`},
-hist(){const t=unlocked;return head('Historique','Planning des bénéficiaires et statut des versements.')+`<div class="box">${Array.from({length:M},(_,i)=>{const v=vs(i);return `<div class="row" style="align-items:flex-start;flex-wrap:wrap"><div><b>${mName(i)}</b><small>Bénéficiaire prévu : ${who(i)}</small><small>Date limite : ${dead(i)}</small><small>Date de paiement : ${fmtD(v.date)}</small><small>Preuve : ${v.proof?esc(v.proof):'—'}</small></div><div style="text-align:right"><div class="amt">${eur(TOT)}</div><span class="chip ${v.paid?'ok':'no'}">${v.paid?'Payé':'En attente'}</span><small>${cnt(i)}/${N} cotisations</small></div>${t?`<div style="flex-basis:100%;display:flex;gap:8px;flex-wrap:wrap;align-items:center"><label><input type="checkbox" data-vst="${i}"${v.paid?' checked':''}> Versement payé</label><input type="date" data-vdt="${i}" value="${esc(v.date||'')}"><input type="text" data-vpr="${i}" placeholder="Preuve (référence, lien)" value="${esc(v.proof||'')}" style="flex:1;min-width:140px;max-width:none"></div>`:''}</div>`}).join('')}</div>${t?`<div class="box"><h3>Modifications de l’administrateur</h3>${S.log.length?S.log.map(l=>`<div class="row"><span>${esc(l.txt)}</span><small>${new Date(l.t).toLocaleString('fr-FR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</small></div>`).join(''):'<p class="sub" style="margin:0">Aucune modification enregistrée.</p>'}</div>`:''}`},
-info(){return head('Fonctionnement','Ce qu’il faut savoir.')+`<div class="info"><div><b>${AMT} €</b>Cotisation mensuelle</div><div><b>${eur(TOT)}</b>Versement mensuel</div><div><b>${N}</b>Participants</div><div><b>15</b>Date limite</div></div><div class="box"><h3>Date limite</h3><p class="note">La cotisation de <b>${AMT} €</b> doit être réglée <b>au plus tard le 15 de chaque mois.</b></p></div><div class="box"><h3>Transparence</h3><p style="margin:0">Tout le monde voit les cotisations, les bénéficiaires et l’historique. Seul l’administrateur peut cocher les cotisations.</p></div>`}};
+part(){const t=unlocked;return head('Les participants',t?'Modifiez un nom pour remplacer ou renommer. Ajoutez ou retirez un participant.':'Seul l’administrateur peut modifier les participants.',1)+`<div class="box">${S.names.map((n,i)=>`<div class="row"><input type="text" data-name="${i}" value="${esc(n)}"${t?'':' readonly'} style="flex:1;min-width:0;max-width:none" aria-label="Nom du participant ${i+1}">${t?`<button class="sw" data-del="${i}">${delAsk===i?'Confirmer ?':'Retirer'}</button>`:''}</div>`).join('')}</div>${t?`<div class="box"><h3>Ajouter un participant (prénom et nom)</h3><p class="sub">La tontine passerait à ${N+1} participants : ${eur(AMT*(N+1))} par mois.</p><div style="display:flex;gap:8px"><input type="text" id="newname" placeholder="Prénom et nom" style="flex:1;min-width:0;max-width:none"><button class="sw" data-add style="background:var(--green);color:#fff;border-color:var(--green)">Ajouter</button></div></div>`:''}`},
+hist(){const t=unlocked;return head('Historique','Planning des bénéficiaires et statut des versements.')+`<div class="box">${Array.from({length:M},(_,i)=>{const v=vs(i),st=stt(i);return `<div class="row" style="align-items:flex-start;flex-wrap:wrap"><div><b>${mName(i)}</b><small>Bénéficiaire prévu : ${who(i)}</small><small>Date limite : ${dead(i)}</small><small>Date de paiement : ${fmtD(v.date)}</small><small>Preuve : ${v.proof?esc(v.proof):'—'}</small></div><div style="text-align:right"><small>Montant à recevoir</small><div class="amt">${eur(TOT)}</div><span class="chip ${st[1]}">${st[0]}</span></div><div style="flex-basis:100%"><div class="cdbar" style="margin:2px 0 4px"><i style="width:${Math.round(cnt(i)/N*100)}%"></i></div><small>${cnt(i)}/${N} cotisations · ${eur(cnt(i)*AMT)} collectés sur ${eur(TOT)}</small></div>${t?`<div style="flex-basis:100%;display:flex;gap:8px;flex-wrap:wrap;align-items:center"><label><input type="checkbox" data-vst="${i}"${v.paid?' checked':''}> Versement payé</label><input type="date" data-vdt="${i}" value="${esc(v.date||'')}"><input type="text" data-vpr="${i}" placeholder="Preuve (référence, lien)" value="${esc(v.proof||'')}" style="flex:1;min-width:140px;max-width:none"></div>${proofs(i)}`:''}</div>`}).join('')}</div>${t?exportBox():''}${t?`<div class="box"><h3>Modifications de l’administrateur</h3>${S.log.length?S.log.map(l=>`<div class="row"><span>${esc(l.txt)}</span><small>${new Date(l.t).toLocaleString('fr-FR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</small></div>`).join(''):'<p class="sub" style="margin:0">Aucune modification enregistrée.</p>'}</div>`:''}`},
+info(){return head('Fonctionnement','Ce qu’il faut savoir.')+`<div class="info"><div><b>${AMT} €</b>Cotisation mensuelle</div><div><b>${eur(TOT)}</b>Versement mensuel</div><div><b>${N}</b>Participants</div><div><b>15</b>Date limite</div></div><div class="box"><h3>Date limite</h3><p class="note">La cotisation de <b>${AMT} €</b> doit être réglée <b>au plus tard le 15 de chaque mois.</b></p></div><div class="box"><h3>Transparence</h3><p style="margin:0">Tout le monde voit le total collecté, les bénéficiaires et l’historique des versements. Seul l’administrateur voit qui a payé et coche les cotisations.</p></div>`}};
 const setBox=()=>`<div class="box"><h3>⚙️ Réglages de la tontine</h3><p class="sub">Modifiez le montant, le premier mois et le nombre de mois.</p><div class="row"><span>Cotisation mensuelle (€)</span><input type="number" id="amt" min="1" value="${AMT}" style="width:110px"></div><div class="row"><span>Premier mois</span><input type="month" id="stm" value="${START.y}-${String(START.m+1).padStart(2,'0')}"></div><div class="row"><span>Nombre de mois</span><input type="number" id="nm" min="1" value="${M}" style="width:110px"></div><button class="sw" data-apply style="background:var(--green);color:#fff;border-color:var(--green);margin-top:8px">Appliquer les réglages</button></div><div class="box"><h3>🔄 Nouvelle tontine</h3><p class="sub">Efface les cotisations, les versements et le journal. Action irréversible une fois enregistrée.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="sw" data-wipe="0">Remettre les paiements à zéro</button><button class="sw" data-wipe="1" style="color:var(--red)">Tout effacer</button></div><p class="sub" style="margin:8px 0 0">« Remettre à zéro » garde les participants et les réglages. « Tout effacer » revient aux valeurs de départ.</p></div>`;
 V.gest=()=>V.vers()+V.part()+setBox();
+const pickBox=()=>{const el=elig(),fm=Array.from({length:M},(_,m)=>m).filter(m=>S.ben[m]==null);if(!el.length||!fm.length)return'';
+if(pk.p===''||!el.includes(+pk.p))pk.p='';if(pk.m===''||!fm.includes(+pk.m))pk.m='';
+const ask=delAsk==='pk'&&pk.p!==''&&pk.m!=='';
+return `<div class="box"><h3>✋ Je prends mon tour</h3><p class="sub">Tu n’as pas encore été désigné comme bénéficiaire ? Choisis ton nom dans la liste (seuls les noms jamais désignés apparaissent), puis un mois libre : c’est enregistré pour tout le monde. Sinon, ce sera le tirage au sort.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><select data-pkp style="flex:1;min-width:130px;max-width:none"><option value="">Mon nom…</option>${el.map(i=>`<option value="${i}"${String(i)===pk.p?' selected':''}>${esc(S.names[i])}</option>`).join('')}</select><select data-pkm style="flex:1;min-width:130px;max-width:none"><option value="">Mois…</option>${fm.map(m=>`<option value="${m}"${String(m)===pk.m?' selected':''}>${mName(m)}</option>`).join('')}</select></div>${ask?`<p class="note" style="margin:10px 0 0"><b>${esc(S.names[+pk.p])}</b> prend <b>${mName(+pk.m)}</b>. Confirmer ?</p>`:''}<div style="display:flex;gap:8px;margin-top:10px"><button class="sw" data-take style="background:var(--green);color:#fff;border-color:var(--green)">${ask?'Oui, confirmer':'Prendre ce tour'}</button>${ask?'<button class="sw" data-cancel>Annuler</button>':''}</div></div>`};
+async function takeTurn(){if(pk.p===''||pk.m===''){toast('Choisis ton nom et le mois');return}
+if(delAsk!=='pk'){delAsk='pk';render();return}
+delAsk=null;const p=+pk.p,m=+pk.m;if(!db){toast('Connexion indisponible');render();return}
+if(S.ben[m]!=null||S.ben.includes(p)){toast('Ce tour ou cette personne est déjà pris');render();return}
+try{const ref=db.collection('tontine_choix').doc(String(m)),ex=await ref.get();if(ex.exists){toast('Ce tour vient d’être pris, choisis-en un autre');render();return}await ref.set({name:S.names[p],t:Date.now()});pk={p:'',m:''};toast('✅ '+S.names[p]+' prend '+mName(m))}catch(x){toast(x&&x.code==='permission-denied'?'Refusé par les règles Firebase (tontine_choix)':'Réservation impossible'+(x&&x.code?' ('+x.code+')':''))}render()}
+const events=()=>{const E=[],f=t=>new Date(t).toLocaleDateString('fr-FR',{day:'numeric',month:'short'});
+for(let i=0;i<M;i++){const v=vs(i);if(v.paid&&v.date&&S.ben[i]!=null)E.push({t:new Date(v.date+'T12:00:00').getTime(),x:'💸 '+eur(TOT)+' virés à '+esc(S.names[S.ben[i]])+' ('+mShort(i)+')'});
+if(CH[i]!=null&&CHT[i]&&S.ben[i]!=null&&S.names[S.ben[i]]===CH[i])E.push({t:CHT[i],x:'✋ '+esc(CH[i])+' a pris le tour de '+mName(i)})}
+S.log.forEach(l=>{if(/^(Tirage au sort|Bénéficiaire de)/.test(l.txt)&&!/à définir$/.test(l.txt))E.push({t:l.t,x:(l.txt.startsWith('Tirage')?'🎡 ':'🎁 ')+esc(l.txt)})});
+return E.sort((a,b)=>b.t-a.t).slice(0,5).map(e=>`<div class="row"><span>${e.x}</span><small>${f(e.t)}</small></div>`).join('')||'<p class="sub" style="margin:0">Rien de marquant pour le moment.</p>'};
+const calm=()=>window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+function countUp(){if(calm())return;document.querySelectorAll('[data-cu]').forEach(e=>{const to=+e.dataset.cu,eu=e.dataset.eur,t0=performance.now(),f=t=>{const k=Math.min(1,(t-t0)/900),v=Math.round(to*(1-Math.pow(1-k,3)));e.textContent=eu?eur(v):v;if(k<1)requestAnimationFrame(f)};e.textContent=eu?eur(0):0;requestAnimationFrame(f)})}
+function confetti(){if(calm())return;const c=['#E8B04A','#3FBF8F','#F2C9BE','#CFE3F1','#D9D0EE'],w=document.createElement('div');w.className='cf';for(let i=0;i<42;i++){const e=document.createElement('i');e.style.cssText='left:'+Math.random()*100+'%;background:'+c[i%5]+';animation-delay:'+Math.random()*.7+'s;animation-duration:'+(2+Math.random()*1.5)+'s;transform:rotate('+Math.random()*360+'deg)';w.appendChild(e)}document.body.appendChild(w);setTimeout(()=>w.remove(),4400)}
+const PAL=['#BFE3D0','#F4DDA6','#CFE3F1','#F2C9BE','#D9D0EE','#CDE7A8'];
+const elig=()=>S.names.map((_,i)=>i).filter(i=>!S.ben.includes(i));
+const wheelBox=()=>{const el=elig(),em=S.ben.findIndex(b=>b==null);if(!el.length||em<0)return'';const n=el.length,a=360/n,cx=120,cy=130,R=100,rad=d=>d*Math.PI/180;let g='';
+el.forEach((q,k)=>{const t0=-90+k*a,t1=t0+a,x0=cx+R*Math.cos(rad(t0)),y0=cy+R*Math.sin(rad(t0)),x1=cx+R*Math.cos(rad(t1)),y1=cy+R*Math.sin(rad(t1)),tm=t0+a/2,tx=cx+64*Math.cos(rad(tm)),ty=cy+64*Math.sin(rad(tm)),rot=(tm>90&&tm<270)?tm+180:tm,nm=S.names[q].split(' ')[0].slice(0,11);
+g+=(n===1?`<circle cx="${cx}" cy="${cy}" r="${R}" fill="${PAL[0]}"/>`:`<path d="M${cx} ${cy}L${x0} ${y0}A${R} ${R} 0 ${a>180?1:0} 1 ${x1} ${y1}Z" fill="${PAL[k%PAL.length]}" stroke="#fff" stroke-width="2"/>`)+`<text x="${tx}" y="${ty}" transform="rotate(${rot} ${tx} ${ty})" text-anchor="middle" dominant-baseline="middle" style="fill:#14231D;font:600 ${n>8?10:12}px 'Instrument Sans',sans-serif">${esc(nm)}</text>`});
+return `<div class="box"><h3>🎡 Tirage au sort</h3><p class="sub">${n} personne${n>1?'s':''} pas encore tirée${n>1?'s':''} · prochain tirage : ${mName(em)}. ${unlocked?'Touchez le centre pour lancer la roulette.':'L’administrateur lance la roulette, le résultat s’affiche ici.'}</p><svg class="wheel" viewBox="0 0 240 240" role="img" aria-label="Roulette de tirage au sort"><g id="wh">${g}</g><path d="M108 2L132 2L120 32Z" fill="#E8B04A" stroke="#fff" stroke-width="2"/><g${unlocked?' data-spin style="cursor:pointer"':''}><circle cx="120" cy="130" r="28" fill="#0F5A43" stroke="#fff" stroke-width="3"/><text x="120" y="130" text-anchor="middle" dominant-baseline="middle" style="fill:#fff;font:700 12px 'Instrument Sans',sans-serif">${unlocked?'TOURNER':'🎡'}</text></g></svg></div>`};
+function spin(){if(!unlocked||spinning)return;const el=elig(),em=S.ben.findIndex(b=>b==null);if(!el.length||em<0)return;
+const w=el[crypto.getRandomValues(new Uint32Array(1))[0]%el.length],a=360/el.length,g=document.getElementById('wh');if(!g)return;spinning=true;
+g.style.transition='transform 4.8s cubic-bezier(.12,.7,.1,1)';g.getBoundingClientRect();g.style.transform='rotate('+(360*6+360-(el.indexOf(w)+.5)*a)+'deg)';
+setTimeout(()=>{spinning=false;S.ben[em]=w;logA('Tirage au sort : '+S.names[w]+' est bénéficiaire de '+mName(em));render();confetti();toast('🎉 '+S.names[w]+' !')},5100)}
+const proofs=i=>`<div style="flex-basis:100%"><div class="chips">${P.filter(p=>p.m===i).map(p=>`<span class="chip ok pf"><a href="${p.data}" download="${esc(p.name)}">${p.type==='application/pdf'?'📄':'🖼️'} ${esc(p.name)}</a><button class="lnk" style="padding:0;display:inline;text-decoration:none" data-pdel="${p.id}" aria-label="Supprimer">${delAsk==='p'+p.id?'Confirmer ?':'✕'}</button></span>`).join('')}</div><label class="sw" style="display:inline-block;margin-top:6px">📎 Ajouter une preuve (photo, capture, PDF)<input type="file" accept="image/*,application/pdf" data-pf="${i}" multiple hidden></label></div>`;
+const exportBox=()=>`<div class="box"><h3>📦 Preuves de versement</h3><p class="sub">${P.length} fichier${P.length>1?'s':''} enregistré${P.length>1?'s':''}. Ajoutez la preuve de la Banque Postale sous chaque mois, puis exportez tout ici pour la banque ou vos archives. Seul l’administrateur connecté les voit.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="sw" data-zip style="background:var(--green);color:#fff;border-color:var(--green)">Tout exporter (ZIP)</button><button class="sw" data-dossier>Dossier à imprimer / PDF</button></div></div>`;
+const rd=f=>new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=ko;r.readAsDataURL(f)});
+const safe=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\w.-]+/g,'_');
+const cell=s=>'"'+String(s==null?'':s).replace(/"/g,'""')+'"';
+const saveBlob=(b,n)=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)};
+async function shrink(f){const src=await rd(f);if(f.type==='application/pdf')return src.length<=900000?{data:src,type:f.type}:null;
+const img=await new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=src});
+let sc=Math.min(1,1600/Math.max(img.width,img.height)),q=.8;
+for(let k=0;k<5;k++){const c=document.createElement('canvas');c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);const out=c.toDataURL('image/jpeg',q);if(out.length<=900000)return{data:out,type:'image/jpeg'};sc*=.75;q=Math.max(.5,q-.1)}return null}
+async function addProof(m,files){if(!unlocked||!db)return;let ok=0;for(const f of files){try{const r=await shrink(f);if(!r){toast('Fichier trop lourd : '+f.name);continue}const name=f.name.replace(/\.[^.]+$/,'')+(r.type==='application/pdf'?'.pdf':'.jpg');await db.collection('tontine_preuves').add({m,name,type:r.type,data:r.data,t:Date.now()});ok++;logA('Preuve ajoutée : '+mName(m))}catch(x){toast('Ajout refusé'+(x&&x.code?' ('+x.code+')':''))}}if(ok)toast(ok+' preuve'+(ok>1?'s':'')+' enregistrée'+(ok>1?'s':''))}
+async function delProof(id){if(!unlocked||!db)return;if(delAsk!=='p'+id){delAsk='p'+id;render();return}delAsk=null;try{await db.collection('tontine_preuves').doc(id).delete();logA('Preuve supprimée')}catch(x){toast('Suppression refusée')}render()}
+function watchP(on){if(unsubP){unsubP();unsubP=null}if(!on||!db){P=[];return}unsubP=db.collection('tontine_preuves').onSnapshot(s=>{P=s.docs.map(d=>Object.assign({id:d.id},d.data())).sort((a,b)=>a.t-b.t);if(tab==='hist'&&!/INPUT|SELECT/.test((document.activeElement||{}).tagName||''))render()},()=>{toast('Preuves : accès refusé (règles Firestore à mettre à jour)')})}
+async function exportAll(){if(!unlocked)return;if(!P.length){toast('Aucune preuve à exporter');return}
+if(typeof JSZip==='undefined'){try{await loadJs('https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js')}catch(e){toast('Export impossible : réseau');return}}
+const z=new JSZip(),rows=['Mois','Bénéficiaire','Montant','Date de paiement','Statut','Preuve (texte)','Fichiers'].map(cell).join(';');const out=[rows];
+for(let m=0;m<M;m++){const v=vs(m),L=P.filter(p=>p.m===m),nm=L.map((p,k)=>String(m+1).padStart(2,'0')+'_'+safe(mName(m))+'_preuve'+(k+1)+(p.type==='application/pdf'?'.pdf':'.jpg'));L.forEach((p,k)=>z.file(nm[k],p.data.split(',')[1],{base64:true}));out.push([mName(m),S.ben[m]==null?'':S.names[S.ben[m]],TOT+' €',v.date||'',stt(m)[0],v.proof||'',nm.join(' | ')].map(cell).join(';'))}
+z.file('recapitulatif.csv','\ufeff'+out.join('\r\n'));
+saveBlob(await z.generateAsync({type:'blob'}),'preuves-tontine.zip');toast('Export prêt')}
+function printDossier(){if(!unlocked)return;const w=window.open('','_blank');if(!w){toast('Autorisez les fenêtres pop-up');return}
+const body=Array.from({length:M},(_,m)=>{const v=vs(m),L=P.filter(p=>p.m===m);return `<div class="m"><h2>${esc(mName(m))}</h2><p>Bénéficiaire : <b>${S.ben[m]==null?'à définir':esc(S.names[S.ben[m]])}</b> · Montant : <b>${eur(TOT)}</b> · Statut : ${esc(stt(m)[0])} · Date de paiement : ${fmtD(v.date)}${v.proof?' · Réf. : '+esc(v.proof):''}</p>${L.map(p=>p.type==='application/pdf'?`<p>📄 ${esc(p.name)} (PDF : voir l’export ZIP)</p>`:`<img src="${p.data}" alt="">`).join('')}</div>`}).join('');
+w.document.write('<!doctype html><meta charset="utf-8"><title>Dossier de preuves – Ma Tontine</title><style>body{font:14px system-ui,sans-serif;margin:24px;color:#111}h1{font-size:22px}h2{margin:22px 0 4px;text-transform:capitalize}img{display:block;max-width:100%;max-height:480px;border:1px solid #ccc;margin:8px 0}.m{page-break-inside:avoid}</style><h1>Ma Tontine · dossier de preuves</h1><p>Édité le '+new Date().toLocaleDateString('fr-FR')+'</p>'+body);w.document.close();setTimeout(()=>w.print(),700)}
 const nav=()=>{const b=[['dash','📊','Accueil'],['coti','💶','Cotisations'],['hist','🕘','Historique'],['info','ℹ️','Infos']];if(unlocked)b.splice(3,0,['gest','⚙️','Gestion']);return b};
 const noFB='Firebase n’a pas pu se charger (réseau ou bloqueur de contenu). Rechargez la page.';
 function toggleLock(){if(unlocked){firebase.auth().signOut();return}lock={};if(typeof firebase==='undefined')lock.err=noFB;render();setTimeout(()=>{const e=document.getElementById('em');if(e)e.focus()},50)}
-async function doUnlock(){if(typeof firebase==='undefined'){lock={err:noFB};render();return}const em=document.getElementById('em').value.trim(),p=document.getElementById('pw').value;try{await firebase.auth().signInWithEmailAndPassword(em,p);lock=null}catch(e){lock={err:['auth/invalid-credential','auth/wrong-password','auth/user-not-found','auth/invalid-email'].includes(e.code)?'Email ou mot de passe incorrect.':'Erreur : '+(e.code||e.message)}}render()}
-const lockView=()=>`<div class="modal" role="dialog" aria-modal="true"><div class="box"><h3>🔑 Connexion administrateur</h3><input type="email" id="em" placeholder="Email" autocomplete="username" style="max-width:100%;width:100%;margin-bottom:8px"><input type="password" id="pw" placeholder="Mot de passe" autocomplete="current-password" style="max-width:100%;width:100%;margin-bottom:8px"><p class="sub" style="color:var(--red);min-height:20px;margin:0 0 8px">${lock.err||''}</p><button class="sw" data-unlock style="background:var(--green);color:#fff;border-color:var(--green)">Se connecter</button> <button class="sw" data-cancel>Annuler</button></div></div>`;
+async function doUnlock(){if(typeof firebase==='undefined'){lock={err:noFB};render();return}const em=document.getElementById('em').value.trim(),p=document.getElementById('pw').value;try{await firebase.auth().signInWithEmailAndPassword(em,p);lock=null}catch(e){lock={em,err:['auth/invalid-credential','auth/wrong-password','auth/user-not-found','auth/invalid-email'].includes(e.code)?'Email ou mot de passe incorrect.':'Erreur : '+(e.code||e.message)}}render()}
+async function resetPw(){if(typeof firebase==='undefined'){lock={err:noFB};render();return}const em=document.getElementById('em').value.trim();if(!em){lock={err:'Entrez d’abord votre e-mail.'};render();return}try{await firebase.auth().sendPasswordResetEmail(em);lock={em,ok:'E-mail envoyé : vérifiez votre boîte (et les spams).'}}catch(e){lock={em,err:e.code==='auth/invalid-email'?'E-mail invalide.':'Envoi impossible : '+(e.code||e.message)}}render()}
+const lockView=()=>`<div class="modal" role="dialog" aria-modal="true"><div class="box"><h3>🔑 Connexion administrateur</h3><input type="email" id="em" placeholder="Email" autocomplete="username" value="${esc(lock.em||'')}" style="max-width:100%;width:100%;margin-bottom:8px"><input type="password" id="pw" placeholder="Mot de passe" autocomplete="current-password" style="max-width:100%;width:100%;margin-bottom:8px"><p class="sub" style="color:var(${lock.ok?'--green':'--red'});min-height:20px;margin:0 0 4px">${lock.ok||lock.err||''}</p><button class="lnk" data-reset>Mot de passe oublié ?</button><button class="sw" data-unlock style="background:var(--green);color:#fff;border-color:var(--green)">Se connecter</button> <button class="sw" data-cancel>Annuler</button></div></div>`;
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&lock&&e.target.id==='pw')doUnlock()});
 function applySettings(){if(!unlocked)return;const a=+document.getElementById('amt').value,mm=document.getElementById('stm').value,n=Math.floor(+document.getElementById('nm').value);
 if(!(a>0)||!(n>=1)||!/^\d{4}-\d{2}$/.test(mm)){toast('Valeurs invalides');return}
 const old=M;AMT=a;START={y:+mm.slice(0,4),m:+mm.slice(5)-1};M=n;for(let k=M;k<old;k++)delete S.vers[k];fit();
 logA('Réglages : '+eur(AMT)+' par mois, '+M+' mois, début '+mName(0));render();toast('Réglages appliqués')}
 function wipe(full){if(full){S.names=Array.from({length:8},(_,i)=>'Participant '+(i+1));M=8;AMT=300;START={y:now.getFullYear(),m:now.getMonth()}}
-S.paid=[];S.ben=[];S.vers={};S.log=[];cur=0;fit();
+S.paid=[];S.ben=[];S.vers={};S.log=[];cur=0;CH={};if(db&&unlocked)db.collection('tontine_choix').get().then(q=>q.forEach(d=>d.ref.delete())).catch(()=>{});fit();
 logA(full?'Nouvelle tontine : tout a été effacé':'Paiements remis à zéro (participants conservés)')}
 function askWipe(f){if(!unlocked)return;delAsk='w'+f;render()}
 function doWipe(){const f=delAsk==='w1';delAsk=null;wipe(f);render();toast('Tontine réinitialisée')}
@@ -137,21 +253,21 @@ function addM(){if(!unlocked)return;M++;logA('Mois ajouté : '+mName(M-1));fit()
 function delM(){if(delAsk!=='m'){delAsk='m';render();return}delAsk=null;if(M<=1){toast('1 mois minimum');render();return}M--;logA('Mois retiré : '+mName(M));delete S.vers[M];fit();render()}
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='newname')addP()});
 const pack=()=>({names:S.names,ben:S.ben,months:M,amt:AMT,sy:START.y,sm:START.m,paid:S.paid.map(r=>r.map(Number).join('')),vers:S.vers,log:S.log});
-function load(d){S.names=d.names;S.ben=d.ben;S.vers=d.vers||{};S.log=d.log||[];M=d.months;AMT=d.amt;START={y:d.sy,m:d.sm};S.paid=(d.paid||[]).map(r=>typeof r==='string'?[...r].map(c=>c==='1'):r);fit()}
-async function save(){if(saving||!db||!unlocked)return;saving=true;
-try{await db.collection('tontine').doc('main').set(pack());dirty=false;bar();toast('Enregistré ✓')}
+function load(d){S.names=Array.isArray(d.names)&&d.names.length?d.names:S.names;S.ben=Array.isArray(d.ben)?d.ben:[];S.vers=d.vers||{};S.log=d.log||[];M=d.months>0?d.months:M;AMT=d.amt>0?d.amt:AMT;START={y:Number.isInteger(d.sy)?d.sy:START.y,m:Number.isInteger(d.sm)?d.sm:START.m};S.paid=(d.paid||[]).map(r=>typeof r==='string'?[...r].map(c=>c==='1'):r);fit()}
+async function save(){if(saving||!db||!unlocked)return;saving=true;const v0=ver;let ok=false;
+try{await db.collection('tontine').doc('main').set(pack());ok=true;if(ver===v0){dirty=false;bar();toast('Enregistré ✓')}}
 catch(x){toast('Enregistrement refusé'+(x&&x.code?' ('+x.code+')':''))}
-saving=false}
-function render(){if(tab==='gest'&&!unlocked)tab='dash';
-const sw=document.getElementById('sw');sw.hidden=!canAdmin;sw.textContent=unlocked?'🔒 Verrouiller':'🔑 Espace admin';
-document.getElementById('sub').textContent=unlocked?'Administrateur':'Espace participant';
+saving=false;if(ok&&dirty)save()}
+function render(){if(spinning)return;if(tab==='gest'&&!unlocked)tab='dash';
+if(document.body.classList)document.body.classList.toggle('adm',unlocked);const sw=document.getElementById('sw');sw.hidden=!canAdmin;sw.textContent=unlocked?'🔒 Verrouiller':'🔑 Espace admin';
+document.getElementById('sub').innerHTML=unlocked?'Administrateur':'<svg class="stk" viewBox="0 0 28 28" aria-hidden="true"><g fill="#E8B04A" stroke="#B07A12" stroke-width="1"><path d="M4 20v3c0 1.7 4.5 3 10 3s10-1.3 10-3v-3"/><ellipse cx="14" cy="20" rx="10" ry="3"/><path d="M4 14v3c0 1.7 4.5 3 10 3s10-1.3 10-3v-3"/><ellipse cx="14" cy="14" rx="10" ry="3"/><path d="M4 8v3c0 1.7 4.5 3 10 3s10-1.3 10-3V8"/><ellipse cx="14" cy="8" rx="10" ry="3" fill="#F4D28A"/></g><text x="14" y="10" text-anchor="middle" font-size="6" font-weight="700" fill="#8A5A0A">€</text></svg> Espace participant';
 document.getElementById('tabs').innerHTML=nav().map(t=>`<button data-tab="${t[0]}" class="${t[0]===tab?'on':''}"><span>${t[1]}</span>${t[2]}</button>`).join('');
-document.getElementById('main').innerHTML=(lock?lockView():'')+V[tab]()+modal();bar()}
+const mn=document.getElementById('main'),go=fx;mn.className=go?'fx':'';fx=false;mn.innerHTML=(lock?lockView():'')+V[tab]()+modal();bar();if(go){countUp();if(tab==='dash'&&cnt(cur)===N&&!cel[cur]){cel[cur]=1;confetti()}}const on=document.querySelector('.months .on');if(on&&on.scrollIntoView)on.scrollIntoView({inline:'center',block:'nearest'})}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-tab]'),m=e.target.closest('[data-m]');
-if(t){tab=t.dataset.tab;delAsk=null;render();scrollTo(0,0)}else if(m){cur=+m.dataset.m;render()}else if(e.target.closest('[data-save]')){save()}else if(e.target.closest('[data-apply]')){applySettings()}else if(e.target.closest('[data-wipe]')){askWipe(e.target.closest('[data-wipe]').dataset.wipe)}else if(e.target.closest('[data-wipeok]')){doWipe()}else if(e.target.closest('[data-cancel]')){delAsk=null;lock=null;render()}else if(e.target.closest('[data-unlock]')){doUnlock()}else if(e.target.closest('[data-addm]')){addM()}else if(e.target.closest('[data-delm]')){delM()}else if(e.target.closest('[data-add]')){addP()}else if(e.target.closest('[data-del]')){delP(+e.target.closest('[data-del]').dataset.del)}else if(e.target.closest('#sw')){toggleLock()}});
-document.addEventListener('change',e=>{if(!unlocked)return;const d=e.target.dataset,v=e.target.value,vx=m=>S.vers[m]=Object.assign({},S.vers[m]);
+if(t){tab=t.dataset.tab;delAsk=null;fx=true;render();scrollTo(0,0)}else if(m){cur=+m.dataset.m;render()}else if(e.target.closest('[data-save]')){save()}else if(e.target.closest('[data-apply]')){applySettings()}else if(e.target.closest('[data-wipe]')){askWipe(e.target.closest('[data-wipe]').dataset.wipe)}else if(e.target.closest('[data-wipeok]')){doWipe()}else if(e.target.closest('[data-cancel]')){delAsk=null;lock=null;render()}else if(e.target.closest('[data-reset]')){resetPw()}else if(e.target.closest('[data-spin]')){spin()}else if(e.target.closest('[data-take]')){takeTurn()}else if(e.target.closest('[data-pdel]')){delProof(e.target.closest('[data-pdel]').dataset.pdel)}else if(e.target.closest('[data-zip]')){exportAll()}else if(e.target.closest('[data-dossier]')){printDossier()}else if(e.target.closest('[data-unlock]')){doUnlock()}else if(e.target.closest('[data-addm]')){addM()}else if(e.target.closest('[data-delm]')){delM()}else if(e.target.closest('[data-add]')){addP()}else if(e.target.closest('[data-del]')){delP(+e.target.closest('[data-del]').dataset.del)}else if(e.target.closest('#sw')){toggleLock()}});
+document.addEventListener('change',e=>{const dd=e.target.dataset;if(dd.pkp!==undefined||dd.pkm!==undefined){if(dd.pkp!==undefined)pk.p=e.target.value;else pk.m=e.target.value;if(delAsk==='pk'){delAsk=null;render()}return}if(!unlocked)return;if(e.target.dataset.pf!==undefined){addProof(+e.target.dataset.pf,[...e.target.files]);e.target.value='';return}const d=e.target.dataset,v=e.target.value,vx=m=>S.vers[m]=Object.assign({},S.vers[m]);
 if(d.pay!==undefined){const i=+d.pay;S.paid[cur][i]=e.target.checked;logA('Cotisation de '+S.names[i]+(e.target.checked?' enregistrée':' annulée')+' ('+mName(cur)+')')}
-else if(d.ben!==undefined){const m=+d.ben;S.ben[m]=v===''?null:+v;logA('Bénéficiaire de '+mName(m)+' : '+(v===''?'à définir':S.names[+v]))}
+else if(d.ben!==undefined){const m=+d.ben;S.ben[m]=v===''?null:+v;delete CH[m];if(db)db.collection('tontine_choix').doc(String(m)).delete().catch(()=>{});logA('Bénéficiaire de '+mName(m)+' : '+(v===''?'à définir':S.names[+v]))}
 else if(d.name!==undefined){const i=+d.name,o=S.names[i];S.names[i]=v.trim()||o;if(S.names[i]!==o)logA('Nom modifié : '+o+' → '+S.names[i])}
 else if(d.vst!==undefined){const m=+d.vst,x=vx(m);x.paid=e.target.checked;if(x.paid&&!x.date)x.date=new Date().toISOString().slice(0,10);logA('Versement de '+mName(m)+' marqué '+(x.paid?'payé':'en attente'))}
 else if(d.vdt!==undefined){const m=+d.vdt,x=vx(m);x.date=v;logA('Date de paiement de '+mName(m)+' : '+fmtD(v))}
@@ -159,12 +275,12 @@ else if(d.vpr!==undefined){const m=+d.vpr,x=vx(m);x.proof=v.trim();logA('Preuve 
 else return;touch();if(d.name!==undefined||d.vdt!==undefined||d.vpr!==undefined)return;render()});
 render();
 function startFB(){firebase.initializeApp(FB);db=firebase.firestore();
-firebase.auth().onAuthStateChanged(u=>{unlocked=!!u;if(!unlocked&&tab==='gest')tab='dash';render();if(u)db.collection('tontine').doc('main').get().then(d=>{if(!d.exists)save()}).catch(()=>{})});
+db.collection('tontine_choix').onSnapshot(q=>{CH={};CHT={};q.forEach(d=>{const x=d.data()||{};CH[+d.id]=x.name;CHT[+d.id]=x.t});fit();if(!/INPUT|SELECT/.test((document.activeElement||{}).tagName||''))render()},()=>{});
+firebase.auth().onAuthStateChanged(u=>{unlocked=!!u;watchP(unlocked);if(!unlocked&&tab==='gest')tab='dash';render();if(u)db.collection('tontine').doc('main').get().then(d=>{if(!d.exists)save()}).catch(()=>{})});
 db.collection('tontine').doc('main').onSnapshot(d=>{if(d.exists&&!dirty){load(d.data());if(!/INPUT|SELECT/.test((document.activeElement||{}).tagName||''))render()}},()=>{})}
 const loadJs=u=>new Promise((ok,ko)=>{const x=document.createElement('script');x.src=u;x.onload=ok;x.onerror=ko;document.head.appendChild(x)});
 (async()=>{if(typeof firebase==='undefined'){try{for(const n of ['app','firestore','auth'])await loadJs('https://cdnjs.cloudflare.com/ajax/libs/firebase/10.12.2/firebase-'+n+'-compat.min.js')}catch(e){}}
 if(typeof firebase!=='undefined'){try{startFB()}catch(e){console.error(e)}}})();
 </script>
-
-
 </body></html>
+
